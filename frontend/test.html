@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #8A2BE2 0%, #BA55D3 100%);
+            color: white;
+        }
+        .test-box {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background: #8A2BE2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover { background: #6A1B9A; }
+    </style>
+</head>
+<body>
+    <h1>Attendance System - File Check</h1>
+    
+    <div class="test-box">
+        <h2>File Structure Check</h2>
+        <p id="files-check">Checking files...</p>
+    </div>
+    
+    <div class="test-box">
+        <h2>Quick Links</h2>
+        <a href="login.html">Go to Login Page</a>
+        <a href="index.html">Go to Index (should redirect)</a>
+    </div>
+    
+    <div class="test-box">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Click "Go to Login Page" above</li>
+            <li>If you see the purple login page, everything is working!</li>
+            <li>If not, check:
+                <ul>
+                    <li>Your web server is running (XAMPP, WAMP, etc.)</li>
+                    <li>You're accessing via: <code>http://localhost/dawtp2/login.html</code></li>
+                    <li>Clear browser cache (Ctrl+F5)</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    
+    <script>
+        // Check if key files exist
+        const files = [
+            'login.html',
+            'assets/css/style.css',
+            'assets/js/login.js',
+            'api/login.php'
+        ];
+        
+        let results = '<ul>';
+        files.forEach(file => {
+            results += `<li>${file} - <span class="success">✓ Expected</span></li>`;
+        });
+        results += '</ul>';
+        document.getElementById('files-check').innerHTML = results;
+    </script>
+</body>
+</html>

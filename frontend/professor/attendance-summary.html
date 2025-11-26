@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Summary - Attendance System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Professor</h2>
+                <button id="toggleSidebar">☰</button>
+            </div>
+            <ul>
+                <li><a href="home.html">My Courses</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <h1 id="summaryTitle">Attendance Summary</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="window.history.back()">Back</button>
+                </div>
+            </header>
+
+            <div class="summary-stats" id="summaryStats"></div>
+
+            <div class="summary-table-wrapper">
+                <table class="attendance-table" id="summaryTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Last Name</th>
+                            <th>First Name</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Participation</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTableBody">
+                        <tr><td colspan="7" class="loading">Loading summary...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/mock-data.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/professor-summary.js"></script>
+</body>
+</html>

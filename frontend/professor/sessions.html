@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessions - Attendance System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Professor</h2>
+                <button id="toggleSidebar">☰</button>
+            </div>
+            <ul>
+                <li><a href="home.html">My Courses</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <h1 id="courseTitle">Sessions</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="window.history.back()">Back</button>
+                    <button class="btn btn-primary" id="createSessionBtn">Create Session</button>
+                </div>
+            </header>
+
+            <div class="filter-section">
+                <label for="groupFilter">Filter by Group:</label>
+                <select id="groupFilter">
+                    <option value="">All Groups</option>
+                </select>
+            </div>
+
+            <div class="sessions-list" id="sessionsList">
+                <div class="loading">Loading sessions...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Session Modal -->
+    <div id="createSessionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Session</h2>
+            <form id="createSessionForm">
+                <div class="form-group">
+                    <label for="sessionName">Session Name</label>
+                    <input type="text" id="sessionName" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionGroup">Group</label>
+                    <select id="sessionGroup" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="sessionDate">Session Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Session</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/mock-data.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/professor-sessions.js"></script>
+</body>
+</html>

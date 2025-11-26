@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Attendance System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Administrator</h2>
+                <button id="toggleSidebar">☰</button>
+            </div>
+            <ul>
+                <li><a href="home.html" class="active">Dashboard</a></li>
+                <li><a href="statistics.html">Statistics</a></li>
+                <li><a href="students.html">Student Management</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <h1>Administrator Dashboard</h1>
+                <div class="user-info">
+                    <span id="userInfo"></span>
+                </div>
+            </header>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3>Total Students</h3>
+                    <p class="card-number" id="totalStudents">-</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Total Courses</h3>
+                    <p class="card-number" id="totalCourses">-</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Total Sessions</h3>
+                    <p class="card-number" id="totalSessions">-</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Pending Justifications</h3>
+                    <p class="card-number" id="pendingJustifications">-</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='students.html'">Manage Students</button>
+                    <button class="btn btn-primary" onclick="window.location.href='statistics.html'">View Statistics</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/mock-data.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/admin-home.js"></script>
+</body>
+</html>
